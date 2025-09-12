@@ -19,7 +19,13 @@ connectDB();
 
 const app = express();
 
-app.use(cors()); // Enable Cross-Origin Resource Sharing
+app.use (cors(
+  {
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  }
+));
 app.use(express.json()); // Middleware to parse JSON bodies
 
 const PORT = process.env.PORT || 5001;
